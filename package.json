@@ -1,0 +1,33 @@
+{
+  "name": "finalproject1---copy",
+  "version": "1.0.0",
+  "description": "Agriculture ERP Billing Software",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^42.0.1",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.karthick.billing",
+    "productName": "SSA",
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false,
+      "icon": "logo.ico"
+    },
+    "nsis": {
+      "oneClick": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+﻿node_modules/
+.env
+**/.env
+dist/
+out/
+*.log
+backups/
+**/backups/
+*.lnk
+*.tmp
+*.bak
+*.zip
+*.exe
+*.blockmap
+server_log.txt
+**/dist/
+**/out/

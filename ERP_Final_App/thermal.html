@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bill - {{SALE_ID}}</title>
+    <style>
+        /* ── Reset & Base ── */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            line-height: 1.45;
+            color: #000;
+            background: #fff;
+            width: 80mm;
+            padding: 4mm 3mm 8mm 3mm;
+        }
+
+        /* ── Separator Lines ── */
+        .sep {
+            border: none;
+            border-top: 1px dashed #000;
+            margin: 5px 0;
+            width: 100%;
+        }
+        .sep-solid {
+            border: none;
+            border-top: 1px solid #000;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        /* ── Header ── */
+        .header {
+            text-align: center;
+            padding: 4px 0 6px;
+        }
+        .shop-name {
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .shop-address,
+        .shop-phone,
+        .shop-gst {
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* ── Meta Section ── */
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin: 1px 0;
+        }
+        .meta-label { font-weight: normal; }
+        .meta-value { text-align: right; }
+
+        /* ── Customer Block ── */
+        .section-label {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 3px 0 1px;
+        }
+
+        /* ── Items Table ── */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 4px 0;
+            font-size: 12px;
+        }
+        .items-table th {
+            text-align: left;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 2px 0;
+            border-bottom: 1px dashed #000;
+        }
+        .items-table th.r,
+        .items-table td.r {
+            text-align: right;
+        }
+        .items-table td {
+            padding: 2px 0;
+            vertical-align: top;
+        }
+        .item-name {
+            max-width: 90px;
+            word-break: break-word;
+        }
+
+        /* ── Summary Block ── */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin: 1px 0;
+        }
+        .summary-row.total-row {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 4px 0;
+        }
+        .summary-row.balance-row {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ── Status Badge ── */
+        .status-line {
+            font-size: 12px;
+            margin: 3px 0;
+        }
+        .status-paid   { font-weight: bold; }
+        .status-credit { font-weight: bold; }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 11px;
+        }
+
+        /* ── Print Media ── */
+        @media print {
+            html, body {
+                width: 80mm;
+                margin: 0;
+                padding: 4mm 3mm 8mm 3mm;
+            }
+            @page {
+                size: 80mm auto;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--               SHOP HEADER                  -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="header">
+        <div class="shop-name">{{SHOP_NAME}}</div>
+        <div class="shop-address">{{SHOP_ADDRESS}}</div>
+        <div class="shop-phone">Ph: {{SHOP_PHONE}}</div>
+        <div class="shop-gst">GSTIN: {{GST_NUM}}</div>
+    </div>
+
+    <hr class="sep-solid">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--             INVOICE META                   -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="meta-row">
+        <span class="meta-label">Invoice No</span>
+        <span class="meta-value">{{SALE_ID}}</span>
+    </div>
+    <div class="meta-row">
+        <span class="meta-label">Date &amp; Time</span>
+        <span class="meta-value">{{DATE}} {{TIME}}</span>
+    </div>
+    <div class="meta-row">
+        <span class="meta-label">Bill Type</span>
+        <span class="meta-value">{{PAYMENT_MODE}}</span>
+    </div>
+
+    <hr class="sep">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--             CUSTOMER DETAILS               -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="meta-row">
+        <span class="meta-label">Customer</span>
+        <span class="meta-value">{{CUSTOMER_NAME}}</span>
+    </div>
+    <div class="meta-row">
+        <span class="meta-label">Mobile</span>
+        <span class="meta-value">+91 {{PHONE}}</span>
+    </div>
+    <div class="meta-row">
+        <span class="meta-label">Village</span>
+        <span class="meta-value">{{VILLAGE}}</span>
+    </div>
+
+    <hr class="sep">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--               ITEMS TABLE                  -->
+    <!-- ══════════════════════════════════════════ -->
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th style="width:40%;">Item</th>
+                <th class="r" style="width:15%;">Qty</th>
+                <th class="r" style="width:20%;">Rate</th>
+                <th class="r" style="width:25%;">Amt</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ITEMS_HTML}}
+        </tbody>
+    </table>
+
+    <hr class="sep">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--               SUMMARY                      -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="summary-row">
+        <span>Subtotal</span>
+        <span>&#x20b9;{{SUBTOTAL}}</span>
+    </div>
+    <div class="summary-row">
+        <span>CGST ({{CGST_RATE}}%)</span>
+        <span>&#x20b9;{{CGST_AMOUNT}}</span>
+    </div>
+    <div class="summary-row">
+        <span>SGST ({{SGST_RATE}}%)</span>
+        <span>&#x20b9;{{SGST_AMOUNT}}</span>
+    </div>
+
+    <hr class="sep-solid">
+
+    <div class="summary-row total-row">
+        <span>TOTAL</span>
+        <span>&#x20b9;{{TOTAL}}</span>
+    </div>
+
+    <hr class="sep-solid">
+
+    <div class="summary-row">
+        <span>Paid Amount</span>
+        <span>&#x20b9;{{PAID_AMOUNT}}</span>
+    </div>
+    <div class="summary-row balance-row">
+        <span>Balance ({{STATUS}})</span>
+        <span>&#x20b9;{{BALANCE_AMOUNT}}</span>
+    </div>
+
+    <hr class="sep">
+
+    <div class="status-line">
+        Payment Mode : <strong>{{PAYMENT_MODE}}</strong>
+    </div>
+    <div class="status-line">
+        Status &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <strong class="status-{{STATUS_CSS}}">{{STATUS}}</strong>
+    </div>
+
+    <hr class="sep">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--                  FOOTER                    -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="footer">
+        <div>&#9733; Thank You! Visit Again &#127807;</div>
+        <div style="margin-top:3px; font-size:10px;">Good Seeds Lead to a Great Harvest</div>
+        <div style="margin-top:5px; font-size:9px; color:#555;">System Generated &bull; {{SHOP_NAME}}</div>
+    </div>
+
+</body>
+</html>
